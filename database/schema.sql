@@ -9,9 +9,6 @@ EXCEPTION
   WHEN duplicate_object THEN NULL;
 END $$;
 
--- ----------------------------------------------------------------------------
--- 1. Tabel `anggota`
--- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.anggota (
   id          SERIAL PRIMARY KEY,
   nama        VARCHAR(100) NOT NULL,
