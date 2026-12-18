@@ -1,28 +1,4 @@
--- ============================================================================
--- Rancangan Database Perpustakaan Universitas (PostgreSQL)
--- Tugas 5 · Aplikasi Hybrid — Ketentuan 1: Desain Database PostgreSQL
---
--- Catatan:
---   1. Skema ini selaras 100% dengan entity TypeORM di `backend/src/entities/`.
---   2. Dapat dijalankan langsung di pgAdmin 4 (Query Tool) pada database
---      `perpustakaan` yang masih kosong, atau digunakan untuk dokumentasi DDL.
---   3. Untuk melihat diagram relasi (ERD) di pgAdmin 4:
---      Klik kanan database `perpustakaan` -> pilih "ERD For Database".
--- ============================================================================-- ============================================================================
--- Rancangan Database Perpustakaan Universitas (PostgreSQL)
--- Tugas 5 · Aplikasi Hybrid — Ketentuan 1: Desain Database PostgreSQL
---
--- Catatan:
---   1. Skema ini selaras 100% dengan entity TypeORM di `backend/src/entities/`.
---   2. Dapat dijalankan langsung di pgAdmin 4 (Query Tool) pada database
---      `perpustakaan` yang masih kosong, atau digunakan untuk dokumentasi DDL.
---   3. Untuk melihat diagram relasi (ERD) di pgAdmin 4:
---      Klik kanan database `perpustakaan` -> pilih "ERD For Database".
--- ============================================================================
-
--- Tipe ENUM untuk peran anggota dan status peminjaman
-DO $$ BEGIN
-  CREATE TYPE public.anggota_role_enum AS ENUM ('admin', 'mahasiswa');
+CREATE TYPE public.anggota_role_enum AS ENUM ('admin', 'mahasiswa');
 EXCEPTION
   WHEN duplicate_object THEN NULL;
 END $$;
